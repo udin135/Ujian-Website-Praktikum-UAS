@@ -1,0 +1,74 @@
+/* ...existing code... */
+
+/* Atur warna default untuk seluruh teks */
+body {
+    color: #333333; /* warna teks default (abu gelap) */
+    background-color: #e8f0fe; /* latar biru muda */
+    /* Jika ingin biru pekat, gunakan: background-color: #1a73e8; */
+}
+
+/* Warna khusus untuk judul */
+h1, h2, h3, h4, h5, h6 {
+    color: #1a73e8; /* biru */
+}
+
+/* Kelas utilitas untuk teks berwarna */
+.text-primary {
+    color: #e91e63; /* pink */
+}
+
+.text-success {
+    color: #2e7d32; /* hijau */
+}
+
+/* Kelas utilitas untuk background biru penuh */
+.bg-blue {
+    background-color: #1a73e8; /* biru terang */
+    color: #ffffff; /* teks putih agar kontras */
+}
+
+/* ...existing code... */
+/* ...existing code... */
+
+:root{
+    --bg: #e8f0fe;
+    --blue: #1a73e8;
+    --text: #202124;
+    --muted: #6b7280;
+    --success: #2e7d32;
+    --accent: #e91e63;
+    --radius: 8px;
+}
+
+/* Reset & layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+    background: linear-gradient(180deg, var(--bg) 0%, hsl(224, 81%, 45%) 60%);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+}
+
+/* Headings */
+h1,h2,h3,h4,h5,h6{
+    margin:0 0 .5rem;
+    color:var(--blue);
+    font-weight:600;
+    letter-spacing:-0.01em;
+}
+
+/* Utilities */
+.text-primary{color:var(--accent)}
+.text-success{color:var(--success)}
+.small{font-size:.875rem;color:var(--muted)}
+
+/* Background utilities */
+.bg-blue{background:var(--blue);color:hsl(234, 87%, 38%);border-radius:var(--radius);padding:0.5rem}
+
+/* Simple container */
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+
+/* ...existing code... */

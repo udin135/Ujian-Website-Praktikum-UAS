@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Sederhana</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #444;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        nav a:hover {
+            background: #ddd;
+            color: black;
+        }
+
+        section {
+            padding: 20px;
+            display: none;
+        }
+
+        #beranda {
+            display: block; /* Default halaman pertama */
+        }
+
+        /* Form Post */
+        .post-container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #333;
+            color: white;
+            padding: 10px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #hasilPost {
+            margin-top: 20px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Website Saya</h1>
+</header>
+
+<nav>
+    <a onclick="showPage('beranda')">Beranda</a>
+    <a onclick="showPage('profil')">Profil</a>
+    <a onclick="showPage('post')">Post</a>
+    <a onclick="showPage('kontak')">Kontak</a>
+</nav>
+
+
+<!-- Halaman Beranda -->
+<section id="beranda">
+    <h2>Beranda</h2>
+    <p>Selamat datang di website sederhana ini.</p>
+</section>
+
+
+<!-- Halaman Profil -->
+<section id="profil">
+    <h2>Profil</h2>
+    <p>Nama: Muhamad Aolan Ramadhan</p>
+    <p>Kelas: XI</p>
+    <p>Tujuan web ini: Belajar membuat website.</p>
+</section>
+
+
+<!-- Halaman Posting -->
+<section id="post">
+    <h2>Buat Postingan</h2>
+
+    <div class="post-container">
+        <label>Judul:</label>
+        <input type="text" id="judul" placeholder="Judul postingan">
+
+        <label>Isi Postingan:</label>
+        <textarea id="isi" rows="5" placeholder="Tulis konten di sini..."></textarea>
+
+        <button onclick="kirimPost()">Kirim</button>
+
+        <div id="hasilPost"></div>
+    </div>
+</section>
+
+
+<!-- Halaman Kontak -->
+<section id="kontak">
+    <h2>Kontak</h2>
+    <p>Email: <a href="mailto:email@gmail.com">Lano1234@gmail.com
+    <p>Instagram:jono gendut
+</section>
+
+
+<script>
+    // Fungsi ganti halaman
+    function showPage(page) {
+        const sections = document.querySelectorAll("section");
+        sections.forEach(sec => sec.style.display = "none");
+
+        document.getElementById(page).style.display = "block";
+    }
+
+    // Fungsi post sederhana
+    function kirimPost() {
+        const judul = document.getElementById("judul").value;
+        const isi = document.getElementById("isi").value;
+        const hasilPost = document.getElementById("hasilPost");
+
+        if (judul.trim() === "" || isi.trim() === "") {
+            hasilPost.innerHTML = "<p style='color:red;'>*Tolong isi semua field!</p>";
+            return;
+        }
+
+        hasilPost.innerHTML = `
+            <h3>${judul}</h3>
+            <p>${isi}</p>
+            <hr>
+        `;
+
+        document.getElementById("judul").value = "";
+        document.getElementById("isi").value = "";
+    }
+</script>
+
+</body>
+</html>
